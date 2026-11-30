@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob: wss://wonderrobe-dogrun.rift-rally-relay.workers.dev https://wonderrobe-dogrun.rift-rally-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob: wss://wonderrobe-dogrun.rift-rally-relay.workers.dev https://wonderrobe-dogrun.rift-rally-relay.workers.dev https://elfrade.com; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -205,6 +205,18 @@ body.welcomeOn #boneChip,body.welcomeOn #bathChip,body.welcomeOn #gearBtn{opacit
 #trimChip:active{transform:translateY(2px);box-shadow:0 0 0 #D45A1F;}
 
 body.lookChipOn #hint,body.lookChipOn #toast{top:calc(var(--top-total) + 54px);}
+
+body.newsPillOn #hint,body.newsPillOn #toast{top:calc(var(--top-total) + 54px);}
+body.sheetOn #newsPill{display:none!important;}
+#newsPill.bkDot{position:relative;}
+#newsPill.bkDot::after{content:'';position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:50%;background:#E5383B;border:2px solid #fff;box-sizing:border-box;pointer-events:none;}
+#panel-news .newsList{width:100%;display:grid;gap:10px;}
+#panel-news .newsItem{background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:10px 12px;display:grid;gap:4px;min-width:0;}
+#panel-news .newsDate{font-weight:700;font-size:var(--fs-13);color:#6B7A86;}
+#panel-news .newsTitle{font-weight:900;font-size:var(--fs-16);color:var(--ink);line-height:1.35;overflow-wrap:anywhere;}
+#panel-news .newsDot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#E5383B;margin-right:6px;vertical-align:middle;}
+#panel-news .newsBody{font-weight:700;font-size:var(--fs-13);color:var(--ink);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;}
+#panel-news .newsNone{text-align:center;}
 
 
 #app.shop-on #trimChip{display:none!important;}
@@ -480,6 +492,7 @@ body.sheetOn #floatRow{display:none;}
 #panel-settings .askNote{word-break:keep-all;overflow-wrap:anywhere;}
 #panel-settings .askNote[hidden]{display:none;}
 #panel-settings .setMuted{margin-bottom:10px;color:#C2410C;}
+#panel-settings .setCredit{order:99;width:100%;margin:6px 0 2px;text-align:center;font-weight:700;font-size:var(--fs-13);color:#6B7A86;}
 
 @media (max-height:600px) and (orientation:portrait){#panel-settings .setRow{margin-bottom:6px;}}
 
@@ -2088,7 +2101,7 @@ body.guideQuiet #toast{visibility:hidden!important;}
 #treatBtn .snackN{display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:999px;background:#E2483D;color:#fff;font-size:13px;font-weight:800;line-height:20px;text-align:center;vertical-align:middle;}
 #treatBtn .snackN.zero{background:#B8ADA2;}
 </style>
-  <script type="module" crossorigin src="./assets/index-3DZN0SCR.js"></script>
+  <script type="module" crossorigin src="./assets/index-De9wea5x.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-8BEqX-oQ.js">
   <link rel="modulepreload" crossorigin href="./assets/quietRandom-eTbCPxWi.js">
 </head>
@@ -2119,6 +2132,8 @@ body.guideQuiet #toast{visibility:hidden!important;}
     
   </div>
   <div id="rightChips">
+    
+    <button class="pill" id="newsPill" style="display:none" aria-label="運営からの おしらせ">📢 おしらせ</button>
     
     <button class="pill" id="netPill" style="display:none">👥 ともだちと</button>
     
@@ -2264,6 +2279,8 @@ body.guideQuiet #toast{visibility:hidden!important;}
       
       <div class="page row panel col" id="panel-settings"></div>
       
+      <div class="page row panel col" id="panel-news"></div>
+      
       <div class="page row panel col" id="panel-backup"></div>
       
       <div class="page row panel col" id="panel-homewidget"></div>
@@ -2372,7 +2389,6 @@ body.guideQuiet #toast{visibility:hidden!important;}
           <button class="pill" id="dogNickBtn">🏷️ あだ名</button>
           
           
-          <button class="pill" id="dogTrickResetBtn">🎓 芸を はじめから しつける</button>
           <button class="pill" id="addDogBtn">➕ 新しい子をむかえる</button>
           
           <button class="pill" id="diagBtn" style="display:none">🔎 しらべる</button>
