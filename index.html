@@ -1767,6 +1767,20 @@ body.sheetOpen #shopPoses .pill{pointer-events:none;}
 #panel-welcome .wNameRow{display:flex;flex-direction:column;}
 
 :root{--welcome-need:236px;}
+
+@media (orientation:portrait) and (max-height:600px){
+  body.welcomeOn.wKind{--welcome-need:404px;}
+  
+  body.wKind #panel-welcome .wStep[data-step=kind] .wLead{display:none;}
+  body.wKind #drawerBody{padding-top:2px;padding-bottom:2px;}
+  body.wKind #panel-welcome .wStep[data-step=kind] .wNote{margin-bottom:4px;}
+  body.wKind #panel-welcome .wSpecies{margin:0 0 4px;}
+  body.wKind #panel-welcome .wSpecies .pill{min-height:40px;}
+  body.wKind #panel-welcome #welcomeKindHead{margin:0 0 4px;}
+  body.wKind #panel-welcome #welcomeBreeds{gap:4px;margin-bottom:0;}
+  body.wKind #panel-welcome #welcomeBreeds .pill{min-height:38px;}
+  body.wKind #panel-welcome #welcomeCoats:empty{display:none;}
+}
 @media (orientation:portrait){
   body.welcomeOn #drawer{top:min(var(--sheet-top),max(var(--top-total),calc(100dvh - var(--tab-total) - var(--welcome-need))));}
 }
@@ -2119,9 +2133,9 @@ body.guideQuiet #toast{visibility:hidden!important;}
 #treatBtn .snackN{display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:999px;background:#E2483D;color:#fff;font-size:13px;font-weight:800;line-height:20px;text-align:center;vertical-align:middle;}
 #treatBtn .snackN.zero{background:#B8ADA2;}
 </style>
-  <script type="module" crossorigin src="./assets/index-DllpBMzD.js"></script>
+  <script type="module" crossorigin src="./assets/index-4W9Qu2lD.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-8BEqX-oQ.js">
-  <link rel="modulepreload" crossorigin href="./assets/quietRandom-eTbCPxWi.js">
+  <link rel="modulepreload" crossorigin href="./assets/vestSkin-CcwEmk-D.js">
 </head>
 <body>
 <div id="splashPre" aria-hidden="true"></div>
